@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nana Tharu</title>
+<meta name="description" content="නැණ තරු – 3, 4, 5 ශ්‍රේණි දරුවන්ට ශිෂ්‍යත්වයට සූදානම් වෙන්න ඉගෙනුම් ක්‍රීඩාව">
+<meta name="theme-color" content="#6c5ce7">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nana Tharu">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  :root { --purple:#6c5ce7; --purple-d:#4b3cc4; --pink:#ff6fb5; --yellow:#ffd32a; --ink:#2d2a4a; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--purple); font-family: system-ui, -apple-system, "Noto Sans Sinhala", "Iskoola Pota", sans-serif; }
+  body { display:flex; flex-direction:column; height:100dvh; padding-top: env(safe-area-inset-top); }
+  #bar { display:none; align-items:center; gap:10px; padding:8px 12px; color:#fff;
+         background:linear-gradient(90deg,var(--purple-d),var(--purple) 60%,var(--pink)); font-size:14px; line-height:1.3; }
+  #bar.show { display:flex; }
+  #bar img { width:34px; height:34px; border-radius:8px; flex:none; }
+  #bar .txt { flex:1; min-width:0; }
+  #bar .txt b { display:block; font-size:15px; }
+  #bar .txt span { opacity:.9; font-size:12px; }
+  .btn { border:0; border-radius:999px; padding:9px 16px; font-weight:700; font-size:15px; cursor:pointer;
+         background:var(--yellow); color:var(--ink); box-shadow:0 3px 0 #e0b400; flex:none; }
+  .x { background:transparent; color:#fff; border:0; font-size:22px; cursor:pointer; padding:4px 6px; flex:none; opacity:.85; }
+  #frame { flex:1; width:100%; border:0; background:#fff; display:block; }
+  #splash { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+            background:radial-gradient(circle at 50% 35%, #8e7cf5, var(--purple) 55%, var(--purple-d)); color:#fff; z-index:5; text-align:center; padding:24px; }
+  #splash img { width:132px; height:132px; border-radius:30px; box-shadow:0 10px 30px rgba(0,0,0,.25); animation:pop 1.4s ease-in-out infinite; }
+  #splash h1 { margin:0; font-size:26px; }
+  #splash p { margin:0; opacity:.9; font-size:15px; max-width:340px; }
+  #splash.hide { display:none; }
+  @keyframes pop { 50% { transform:scale(1.06) rotate(-2deg); } }
+  #help { position:fixed; inset:0; background:rgba(20,10,50,.55); display:none; align-items:flex-end; justify-content:center; z-index:10; }
+  #help.show { display:flex; }
+  #help .sheet { background:#fff; color:var(--ink); width:100%; max-width:480px; border-radius:22px 22px 0 0; padding:20px 20px calc(20px + env(safe-area-inset-bottom)); max-height:90dvh; overflow:auto; }
+  @media (min-width:600px) { #help { align-items:center; } #help .sheet { border-radius:22px; } }
+  #help h2 { margin:0 0 4px; font-size:20px; display:flex; align-items:center; gap:10px; }
+  #help h2 img { width:40px; height:40px; border-radius:10px; }
+  #help .sub { margin:0 0 14px; color:#7a7798; font-size:13px; }
+  #help ol { margin:0; padding:0; list-style:none; counter-reset:s; }
+  #help li { counter-increment:s; display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-top:1px solid #ece9ff; font-size:16px; line-height:1.45; }
+  #help li::before { content:counter(s); flex:none; width:30px; height:30px; border-radius:50%; background:var(--purple); color:#fff; font-weight:800; display:grid; place-items:center; }
+  #help .key { display:inline-block; background:#f1efff; border:1px solid #d9d4ff; border-radius:8px; padding:0 7px; font-weight:700; white-space:nowrap; }
+  #help .en { display:block; color:#7a7798; font-size:12px; }
+  #help .ok { margin-top:14px; width:100%; }
+  #help .pick { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 10px; }
+  #help .pick button { border:1px solid #d9d4ff; background:#f7f6ff; border-radius:999px; padding:6px 12px; font-size:13px; cursor:pointer; color:var(--ink); }
+  #help .pick button.on { background:var(--purple); color:#fff; border-color:var(--purple); }
+</style>
+</head>
+<body>
+  <div id="bar" role="region" aria-label="Install">
+    <img src="icons/icon-192.png" alt="">
+    <div class="txt"><b>📲 App එක දාගන්න</b><span>Phone / computer එකට SKR icon එකක් එනවා</span></div>
+    <button class="btn" id="installBtn">Install</button>
+    <button class="x" id="closeBar" aria-label="Close">✕</button>
+  </div>
+
+  <iframe id="frame" title="Nana Tharu" allow="autoplay; fullscreen; clipboard-write"></iframe>
+
+  <div id="splash">
+    <img src="icons/icon-512.png" alt="SKR">
+    <h1>නැණ තරු</h1>
+    <p id="splashMsg">App එක load වෙනවා... ටිකක් ඉන්න 🌟</p>
+  </div>
+
+  <div id="help" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <h2><img src="icons/icon-192.png" alt="">App එක install කරන හැටි</h2>
+      <p class="sub">මේ පියවර එක පාරක් කළාම ඇති. ඊට පස්සේ phone / computer එකේ <b>Nana Tharu</b> icon එක ඔබලා open කරන්න.</p>
+      <div class="pick" id="pick"></div>
+      <ol id="steps"></ol>
+      <button class="btn ok" id="helpOk">හරි, තේරුණා 👍</button>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var inApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|Messenger|TikTok|Snapchat/i.test(ua);
+  var iosOther = isIOS && /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  var iosChrome = isIOS && /CriOS/.test(ua);
+  var macSafari = !isIOS && /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua);
+  var firefoxDesk = !isAndroid && !isIOS && /Firefox/.test(ua);
+  var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  var deferred = null;
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  // ---------- load the game (link comes from app-link.txt) ----------
+  function showError(msg) { $("splashMsg").innerHTML = msg; }
+  fetch("app-link.txt", { cache: "no-store" }).then(function (r) { return r.text(); }).catch(function () { return ""; })
+    .then(function (t) {
+      var url = (t || "").trim().split(/\s+/)[0] || "";
+      if (!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(url)) {
+        if (!navigator.onLine) return showError("අන්තර්ජාලය නැහැ 📶<br>Internet / Wi-Fi on කරලා නැවත open කරන්න.");
+        return showError("App link එක තවම දාලා නැහැ.<br><small>(Admin: app-link.txt එකට Apps Script /exec link එක දාන්න)</small>");
+      }
+      var f = $("frame");
+      f.addEventListener("load", function () { $("splash").classList.add("hide"); });
+      setTimeout(function () { $("splash").classList.add("hide"); }, 12000);
+      f.src = url;
+    });
+  window.addEventListener("offline", function () { $("splash").classList.remove("hide"); showError("අන්තර්ජාලය නැහැ 📶<br>Internet / Wi-Fi on කරලා නැවත open කරන්න."); });
+  window.addEventListener("online", function () { location.reload(); });
+
+  // ---------- service worker (needed for install) ----------
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
+
+  // ---------- install bar ----------
+  var hiddenUntil = +(store("nt_install_hide") || 0);
+  function showBar() { if (!standalone && Date.now() > hiddenUntil) $("bar").classList.add("show"); }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; showBar(); });
+  window.addEventListener("appinstalled", function () { $("bar").classList.remove("show"); store("nt_installed", "1"); });
+  if (!standalone && (isIOS || macSafari || inApp || firefoxDesk || isAndroid)) showBar();
+  // Chrome/Edge on computer: show the bar a little later even if the install prompt is slow.
+  setTimeout(showBar, 4000);
+
+  $("closeBar").onclick = function () {
+    $("bar").classList.remove("show");
+    store("nt_install_hide", String(Date.now() + 3 * 24 * 3600 * 1000)); // ask again after 3 days
+  };
+  $("installBtn").onclick = function () {
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function (c) { if (c && c.outcome === "accepted") $("bar").classList.remove("show"); deferred = null; });
+      return;
+    }
+    openHelp(defaultKind());
+  };
+  $("helpOk").onclick = function () { $("help").classList.remove("show"); };
+  $("help").onclick = function (e) { if (e.target === $("help")) $("help").classList.remove("show"); };
+
+  // ---------- step-by-step help ----------
+  var K = function (t) { return '<span class="key">' + t + "</span>"; };
+  var EN = function (t) { return '<span class="en">' + t + "</span>"; };
+  var GUIDES = {
+    android: { label: "🤖 Android", steps: [
+      "Chrome එකේ උඩ දකුණු කෙළවරේ " + K("⋮") + " (තිත් 3) ඔබන්න." + EN("Tap the ⋮ menu at the top right of Chrome."),
+      K("Install app") + " හෝ " + K("Add to Home screen") + " ඔබන්න." + EN("Tap Install app / Add to Home screen."),
+      "ආයෙත් " + K("Install") + " ඔබන්න. Home screen එකට SKR icon එක එනවා ⭐" + EN("Tap Install. The SKR icon appears on the home screen.")
+    ]},
+    iphone: { label: "🍎 iPhone / iPad", steps: [
+      "මේ link එක <b>Safari</b> එකෙන් open කරන්න." + EN("Open this link in Safari."),
+      "පහළ (iPad නම් උඩ) ඇති Share බොත්තම " + K("⬆️") + " ඔබන්න (කොටුවකින් ඉහළට ඊතලයක්)." + EN("Tap the Share button (square with an up arrow)."),
+      "පහළට scroll කරලා " + K("Add to Home Screen") + " ඔබන්න." + EN("Scroll down, tap Add to Home Screen."),
+      "උඩ දකුණේ " + K("Add") + " ඔබන්න. Home screen එකට SKR icon එක එනවා ⭐" + EN("Tap Add.")
+    ]},
+    iphoneChrome: { label: "🍎 iPhone (Chrome)", steps: [
+      "Address bar එකේ දකුණු පැත්තේ Share " + K("⬆️") + " ඔබන්න." + EN("Tap Share in the address bar."),
+      K("Add to Home Screen") + " ඔබන්න." + EN("Tap Add to Home Screen."),
+      K("Add") + " ඔබන්න. Home screen එකට SKR icon එක එනවා ⭐" + EN("Tap Add.")
+    ]},
+    computer: { label: "💻 Computer (Chrome / Edge)", steps: [
+      "මේ link එක <b>Google Chrome</b> හෝ <b>Microsoft Edge</b> එකෙන් open කරන්න." + EN("Open this link in Chrome or Edge."),
+      "Address bar එකේ දකුණු කෙළවරේ ඇති install icon එක " + K("⊕ / 🖥️") + " ඔබන්න. නැත්නම් " + K("⋮") + " → " + K("Cast, save and share") + " → " + K("Install page as app") + "." + EN("Click the install icon in the address bar, or ⋮ → Cast, save and share → Install."),
+      K("Install") + " ඔබන්න. Desktop / Start menu එකට Nana Tharu එනවා ⭐" + EN("Click Install.")
+    ]},
+    mac: { label: "💻 Mac (Safari)", steps: [
+      "Safari එකේ උඩ මෙනුවේ " + K("File") + " ඔබන්න." + EN("Click File in the menu bar."),
+      K("Add to Dock…") + " ඔබන්න." + EN("Click Add to Dock…"),
+      K("Add") + " ඔබන්න. Dock එකට SKR icon එක එනවා ⭐ (Launchpad එකෙත් තියෙනවා)" + EN("Click Add.")
+    ]},
+    inapp: { label: "💬 WhatsApp / Facebook", steps: [
+      "මේ app එක ඇතුළේ install කරන්න බැහැ. උඩ " + K("⋮") + " හෝ " + K("…") + " ඔබන්න." + EN("You cannot install inside this app. Tap the ⋮ or … menu."),
+      K("Open in Chrome") + " / " + K("Open in browser") + " / " + K("Open in Safari") + " ඔබන්න." + EN("Choose Open in browser."),
+      "ඊට පස්සේ උඩ තියෙන " + K("Install") + " බොත්තම ඔබන්න." + EN("Then tap the Install button at the top.")
+    ]}
+  };
+  function defaultKind() {
+    if (inApp) return "inapp";
+    if (iosChrome) return "iphoneChrome";
+    if (isIOS) return "iphone";
+    if (isAndroid) return "android";
+    if (macSafari) return "mac";
+    return "computer";
+  }
+  function openHelp(kind) {
+    var pick = $("pick"); pick.innerHTML = "";
+    ["android", "iphone", "computer", "mac"].concat(kind === "inapp" ? ["inapp"] : []).concat(kind === "iphoneChrome" ? ["iphoneChrome"] : [])
+      .forEach(function (k) {
+        var b = document.createElement("button"); b.textContent = GUIDES[k].label; if (k === kind) b.className = "on";
+        b.onclick = function () { openHelp(k); }; pick.appendChild(b);
+      });
+    var steps = GUIDES[kind].steps.slice();
+    if (kind === "iphone" && iosOther && !iosChrome) steps[0] = "<b>Safari</b> app එක open කරලා මේ link එක paste කරන්න." + EN("Open Safari and paste this link.");
+    if (kind === "computer" && firefoxDesk) steps[0] = "Firefox එකේ install කරන්න බැහැ. <b>Google Chrome</b> හෝ <b>Edge</b> එකෙන් මේ link එක open කරන්න." + EN("Firefox cannot install apps. Use Chrome or Edge.");
+    $("steps").innerHTML = steps.map(function (s) { return "<li><div>" + s + "</div></li>"; }).join("");
+    $("help").classList.add("show");
+  }
+  // Open the guide directly with  ...?install
+  if (/[?&]install\b/.test(location.search) && !standalone) setTimeout(function () { openHelp(defaultKind()); }, 300);
+})();
+</script>
+</body>
+</html>

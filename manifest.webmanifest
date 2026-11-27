@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Nana Tharu – නැණ තරු (SKR)",
+  "short_name": "Nana Tharu",
+  "description": "ශිෂ්‍යත්ව විභාගයට සූදානම් වෙන්න 3, 4, 5 ශ්‍රේණි දරුවන්ට ක්‍රීඩාවක් වගේ ඉගෙන ගන්න app එක.",
+  "lang": "si",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#6c5ce7",
+  "theme_color": "#6c5ce7",
+  "categories": ["education", "kids"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
