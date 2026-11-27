@@ -1,7 +1,7 @@
 // Nana Tharu app shell. The game itself loads live from Google (always up to date).
-const CACHE = "nana-tharu-shell-1";
+const CACHE = "nana-tharu-shell-2";
 const SHELL = ["./", "./index.html", "./app-link.txt", "./manifest.webmanifest", "./favicon.ico",
-  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
+  "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
